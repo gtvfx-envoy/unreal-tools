@@ -43,7 +43,7 @@ When a menu item is clicked Unreal executes::
 
 **Usage**::
 
-    from gt.unreal.menulib import MenuLib, MenuSession, load_from_env
+    from gtvfx.unreal.menulib import MenuLib, MenuSession, load_from_env
 
     # Single root
     lib = MenuLib(r"C:/tools/MyTools")
@@ -64,7 +64,7 @@ When a menu item is clicked Unreal executes::
 
 **Context menus** (right-click menus in the Content Browser, viewport, etc.)::
 
-    from gt.unreal.menulib import ContextMenuLib, ContextMenuSession
+    from gtvfx.unreal.menulib import ContextMenuLib, ContextMenuSession
 
     # The env var points to a *contexts root* directory whose sub-folders are
     # each named after the Unreal context menu they should attach to:

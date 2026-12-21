@@ -197,7 +197,7 @@ class MenuSession:
 
     Simplifies per-package startup scripts::
 
-        from gt.unreal.menulib import MenuSession
+        from gtvfx.unreal.menulib import MenuSession
 
         _session = MenuSession("STUDIO_MENU_ROOTS")
         _session.load()

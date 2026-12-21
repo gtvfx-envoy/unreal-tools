@@ -3,7 +3,7 @@ import unreal
 
 import sys
 
-from gt.pycore import Startup
+from gtvfx.pycore import Startup
 
 
 # Unreal Engine version prefix (e.g. "5.5.4") used for UE version-specific logic where needed
@@ -86,7 +86,7 @@ _startup = Startup(
 @_startup
 def _initialize_LevelEditor_Menus():
     """Initialize the Unreal menu library."""
-    from gt.unreal.menulib import MenuSession
+    from gtvfx.unreal.menulib import MenuSession
 
     session = MenuSession("STUDIO_MENU_ROOTS")
     session.load()
@@ -95,7 +95,7 @@ def _initialize_LevelEditor_Menus():
 @_startup
 def _initialize_context_menus():
     """Initialize the Unreal context menu library."""
-    from gt.unreal.menulib import ContextMenuSession
+    from gtvfx.unreal.menulib import ContextMenuSession
 
     session = ContextMenuSession("CONTEXT_MENU_ROOTS")
     session.load()
