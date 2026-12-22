@@ -1,4 +1,4 @@
-# `gt.unreal.menulib` — Filesystem-Driven Unreal Menu Builder
+# `gtvfx.unreal.menulib` — Filesystem-Driven Unreal Menu Builder
 
 Builds and manages Unreal Engine menus (main menu bar and right-click context menus) by walking a directory tree. No C++, no plugin required — pure Python using Unreal's `ToolMenus` API.
 
@@ -65,7 +65,7 @@ menulib/
 Import everything from the package root — never import from sub-modules directly:
 
 ```python
-from gt.unreal.menulib import MenuLib, MenuSession, ContextMenuLib, ContextMenuSession
+from gtvfx.unreal.menulib import MenuLib, MenuSession, ContextMenuLib, ContextMenuSession
 ```
 
 ---
@@ -190,7 +190,7 @@ Marks a folder as an *injection slot*: its sub-menu content is populated from an
 The core class. Scans a root directory and registers a top-level sub-menu on `LevelEditor.MainMenu`.
 
 ```python
-from gt.unreal.menulib import MenuLib
+from gtvfx.unreal.menulib import MenuLib
 
 lib = MenuLib(r"C:/tools/MyTools")
 lib.build()     # scan + register immediately
@@ -219,7 +219,7 @@ lib.remove()    # unregister
 Manages the load/remove lifecycle for all menus sourced from a single environment variable. Intended for per-package startup scripts.
 
 ```python
-from gt.unreal.menulib import MenuSession
+from gtvfx.unreal.menulib import MenuSession
 
 session = MenuSession("STUDIO_MENU_ROOTS")
 session.load()      # builds all menus from the env var
@@ -247,7 +247,7 @@ session.load()      # safe to call again — removes then rebuilds
 Lower-level convenience function. Reads an env var, groups paths by basename, and returns the built `MenuLib` instances.
 
 ```python
-from gt.unreal.menulib import load_from_env
+from gtvfx.unreal.menulib import load_from_env
 
 libs = load_from_env("STUDIO_MENU_ROOTS")
 ```
@@ -265,7 +265,7 @@ Context menus (right-click menus in the Content Browser, viewport, outliner, etc
 Scans a root directory and injects items into an existing Unreal context menu.
 
 ```python
-from gt.unreal.menulib import ContextMenuLib
+from gtvfx.unreal.menulib import ContextMenuLib
 
 lib = ContextMenuLib(r"C:/tools/contexts/ContentBrowser.AssetContextMenu")
 lib.build()
@@ -291,7 +291,7 @@ ContentBrowser.AssetContextMenu/
 Mirrors `MenuSession` for context menus.
 
 ```python
-from gt.unreal.menulib import ContextMenuSession
+from gtvfx.unreal.menulib import ContextMenuSession
 
 session = ContextMenuSession("STUDIO_CONTEXT_ROOTS")
 session.load()
@@ -317,7 +317,7 @@ contexts/                                   ← value in STUDIO_CONTEXT_ROOTS
 Scan a single contexts-root directory and build one `ContextMenuLib` per sub-folder.
 
 ```python
-from gt.unreal.menulib import load_context_from_root
+from gtvfx.unreal.menulib import load_context_from_root
 
 libs = load_context_from_root(r"C:/tools/contexts")
 ```
@@ -329,7 +329,7 @@ libs = load_context_from_root(r"C:/tools/contexts")
 Lower-level equivalent of `ContextMenuSession.load()`. Reads the env var, groups context menu folders by name across multiple roots, and returns the built instances.
 
 ```python
-from gt.unreal.menulib import load_context_from_env
+from gtvfx.unreal.menulib import load_context_from_env
 
 libs = load_context_from_env("STUDIO_CONTEXT_ROOTS")
 ```
@@ -340,7 +340,7 @@ libs = load_context_from_env("STUDIO_CONTEXT_ROOTS")
 
 Unreal executes Python startup scripts automatically at editor boot. Create an `init_unreal.py` alongside your package and point Unreal's Python path to its directory.
 
-**`gt/unreal/startup/init_unreal.py`:**
+**`gtvfx/unreal/startup/init_unreal.py`:**
 
 ```python
 print("!---- Startup from Unreal Tools ----!")
@@ -348,7 +348,7 @@ print("!---- Startup from Unreal Tools ----!")
 
 def initialize():
     """Initialize the Unreal menu library."""
-    from gt.unreal.menulib import MenuSession, ContextMenuSession
+    from gtvfx.unreal.menulib import MenuSession, ContextMenuSession
 
     session = MenuSession("STUDIO_MENU_ROOTS")
     session.load()
@@ -387,7 +387,7 @@ When multiple packages each need to contribute menus, each package can own its o
 
 ```python
 # package_a/init_unreal.py
-from gt.unreal.menulib import MenuSession, ContextMenuSession
+from gtvfx.unreal.menulib import MenuSession, ContextMenuSession
 
 _menu_session = MenuSession("PACKAGE_A_MENU_ROOTS")
 _context_session = ContextMenuSession("PACKAGE_A_CONTEXT_ROOTS")
@@ -398,7 +398,7 @@ _context_session.load()
 
 ```python
 # package_b/init_unreal.py
-from gt.unreal.menulib import MenuSession
+from gtvfx.unreal.menulib import MenuSession
 
 _menu_session = MenuSession("PACKAGE_B_MENU_ROOTS")
 _menu_session.load()
@@ -499,7 +499,7 @@ This is primarily used to prevent a package's menus from appearing as both a top
 
 ## Public API Reference
 
-All names below are importable directly from `gt.unreal.menulib`.
+All names below are importable directly from `gtvfx.unreal.menulib`.
 
 ### Classes
 

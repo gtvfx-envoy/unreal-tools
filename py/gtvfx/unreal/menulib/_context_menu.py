@@ -180,7 +180,7 @@ class ContextMenuSession:
     Mirrors :class:`MenuSession` but produces :class:`ContextMenuLib` instances
     that attach to existing Unreal context menus rather than the main menu bar::
 
-        from gt.unreal.menulib import ContextMenuSession
+        from gtvfx.unreal.menulib import ContextMenuSession
 
         _session = ContextMenuSession("STUDIO_CONTEXT_ROOTS")
         _session.load()
