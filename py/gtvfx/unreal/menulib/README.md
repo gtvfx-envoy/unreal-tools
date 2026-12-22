@@ -340,7 +340,7 @@ libs = load_context_from_env("STUDIO_CONTEXT_ROOTS")
 
 Unreal executes Python startup scripts automatically at editor boot. Create an `init_unreal.py` alongside your package and point Unreal's Python path to its directory.
 
-**`gt/unreal/startup/init_unreal.py`:**
+**`gtvfx/unreal/startup/init_unreal.py`:**
 
 ```python
 print("!---- Startup from Unreal Tools ----!")

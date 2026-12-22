@@ -489,7 +489,14 @@ def _populate_menu(owner_name: str, parent_menu, node: MenuNode) -> None:
     for child in node.children:
         try:
             if child.is_separator:
-                entry = unreal.ToolMenuEntry(type=unreal.MultiBlockType.SEPARATOR)
+                separator_name = _safe_name(
+                    f"separator_{os.path.basename(child.path)}"
+                )
+                entry = unreal.ToolMenuEntry(
+                    name=separator_name,
+                    type=unreal.MultiBlockType.SEPARATOR,
+                    owner=unreal.ToolMenuOwner(unreal.Name(owner_name)),
+                )
                 parent_menu.add_menu_entry(unreal.Name(""), entry)
 
             elif child.is_submenu:
